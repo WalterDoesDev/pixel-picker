@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: macos-26
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -25,6 +27,7 @@ jobs:
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY=- \
             DEVELOPMENT_TEAM= \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             2>&1 | tee build.log
 
       - name: List warnings and errors
@@ -83,3 +86,26 @@ jobs:
           name: Screenshots
           if-no-files-found: ignore
           path: screenshots/
+
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="1.0.${{ github.run_number }}"
+          cat > release-notes.md <<'EOF'
+          **To install:** download `Pixel-Picker.zip` below, open it, and drag **Pixel Picker** to Applications.
+
+          The first time you open it, macOS blocks it because it isn't from the App Store or a registered developer. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**. You only need to do this once.
+
+          Needs macOS 26 Tahoe.
+          EOF
+          assets=(Pixel-Picker.zip)
+          for shot in screenshots/*.png; do
+            if [ -f "$shot" ]; then assets+=("$shot"); fi
+          done
+          gh release create "v$version" "${assets[@]}" \
+            --title "Pixel Picker $version" \
+            --notes-file release-notes.md \
+            --target "$GITHUB_SHA" \
+            --latest

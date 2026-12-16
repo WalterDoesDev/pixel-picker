@@ -34,8 +34,6 @@ Only the question, the phone list, the selected phone and the last few answers a
 - ⌃⌘I: show or hide the details pane
 
 ## Build without a Mac
-Every push to `main` builds the app on GitHub (see `.github/workflows/build.yml`). To get it:
-1. On the repo's **Actions** tab, open the newest green run.
-2. Under **Artifacts**, download **Pixel-Picker**. It holds `Pixel-Picker.zip`, which holds `Pixel Picker.app`.
+Every push to `main` builds the app on GitHub (see `.github/workflows/build.yml`) and publishes it as a new release. To get it, open the repo's **Releases** page and download `Pixel-Picker.zip` from the latest release.
 
 The app isn't notarized, so macOS blocks it the first time. Open it once, then go to System Settings → Privacy & Security and click **Open Anyway**.

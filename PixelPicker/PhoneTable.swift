@@ -18,7 +18,7 @@ struct PhoneTable: View {
                 TableColumn("Model") { phone in
                     ModelCell(phone: phone)
                 }
-                .width(min: 130, ideal: 170)
+                .width(min: 120, ideal: 150)
 
                 TableColumn("Chip") { phone in
                     Text(phone.chip)
@@ -35,12 +35,12 @@ struct PhoneTable: View {
                 TableColumn("Heat") { phone in
                     RatingView(kind: .heat, value: phone.heat)
                 }
-                .width(min: 115, ideal: 125)
+                .width(min: 110, ideal: 115)
 
                 TableColumn("Speed") { phone in
                     RatingView(kind: .speed, value: phone.speed)
                 }
-                .width(min: 110, ideal: 120)
+                .width(min: 105, ideal: 110)
 
                 TableColumn("Screen") { phone in
                     Text(phone.screen).monospacedDigit()
@@ -51,7 +51,7 @@ struct PhoneTable: View {
                 TableColumn("Price") { phone in
                     Text(phone.launchPrice.dollars).monospacedDigit()
                 }
-                .width(min: 55, ideal: 65)
+                .width(min: 60, ideal: 65)
             }
             .onChange(of: showDetail, initial: true) { _, isOpen in
                 for id in Self.detailColumns {
