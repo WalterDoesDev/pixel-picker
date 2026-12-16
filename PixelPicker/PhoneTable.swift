@@ -5,12 +5,16 @@ struct PhoneTable: View {
     @Environment(\.openURL) private var openURL
     @Binding var selection: Phone.ID?
     @Binding var showDetail: Bool
+    /// Chip, RAM and Screen hide while the details pane is open, since it shows them,
+    /// so the table still fits the window.
+    @State private var columns = TableColumnCustomization<Phone>()
+    private static let detailColumns = ["chip", "ram", "screen"]
 
     var body: some View {
         let phones = store.visiblePhones
 
         VStack(spacing: 0) {
-            Table(phones, selection: $selection) {
+            Table(phones, selection: $selection, columnCustomization: $columns) {
                 TableColumn("Model") { phone in
                     ModelCell(phone: phone)
                 }
@@ -20,11 +24,13 @@ struct PhoneTable: View {
                     Text(phone.chip)
                 }
                 .width(min: 70, ideal: 85)
+                .customizationID("chip")
 
                 TableColumn("RAM") { phone in
                     Text(phone.ram).monospacedDigit()
                 }
-                .width(min: 50, ideal: 90)
+                .width(min: 85, ideal: 95)
+                .customizationID("ram")
 
                 TableColumn("Heat") { phone in
                     RatingView(kind: .heat, value: phone.heat)
@@ -40,11 +46,17 @@ struct PhoneTable: View {
                     Text(phone.screen).monospacedDigit()
                 }
                 .width(min: 60, ideal: 85)
+                .customizationID("screen")
 
                 TableColumn("Price") { phone in
                     Text(phone.launchPrice.dollars).monospacedDigit()
                 }
                 .width(min: 55, ideal: 65)
+            }
+            .onChange(of: showDetail, initial: true) { _, isOpen in
+                for id in Self.detailColumns {
+                    columns[visibility: id] = isOpen ? .hidden : .automatic
+                }
             }
             .contextMenu(forSelectionType: Phone.ID.self) { ids in
                 if let id = ids.first, let phone = store.phone(withID: id) {

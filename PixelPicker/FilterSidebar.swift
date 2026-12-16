@@ -12,10 +12,12 @@ struct FilterSidebar: View {
                 Picker("Generation", selection: $store.generation) {
                     Text("All").tag(Int?.none)
                     ForEach(store.generations, id: \.self) { generation in
-                        Text("Pixel \(generation)").tag(Int?.some(generation))
+                        Text(verbatim: "\(generation)")
+                            .accessibilityLabel("Pixel \(generation)")
+                            .tag(Int?.some(generation))
                     }
                 }
-                .pickerStyle(.radioGroup)
+                .pickerStyle(.segmented)
                 .labelsHidden()
             }
 
@@ -36,7 +38,7 @@ struct FilterSidebar: View {
                         Text(limit.dollars).tag(Int?.some(limit))
                     }
                 }
-                .pickerStyle(.radioGroup)
+                .pickerStyle(.menu)
                 .labelsHidden()
             }
         }

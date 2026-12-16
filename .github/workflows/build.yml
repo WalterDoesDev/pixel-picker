@@ -62,7 +62,9 @@ jobs:
           EOF
           mkdir -p screenshots
           for style in Light Dark; do
-            open -n "build/Release/Pixel Picker.app" --args -selectPhone "Pixel 10 Pro" -AppleInterfaceStyle "$style"
+            if [ "$style" = Dark ]; then dark=true; else dark=false; fi
+            osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $dark"
+            open -n "build/Release/Pixel Picker.app" --args -selectPhone "Pixel 10 Pro"
             sleep 10
             window_id=$(swift find-window.swift || true)
             if [ -n "$window_id" ] && [ "$window_id" != "0" ]; then
