@@ -1,0 +1,83 @@
+name: Build Mac app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project PixelPicker.xcodeproj \
+            -target PixelPicker \
+            -configuration Release \
+            SYMROOT="$PWD/build" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY=- \
+            DEVELOPMENT_TEAM= \
+            2>&1 | tee build.log
+
+      - name: List warnings and errors
+        if: always()
+        run: |
+          grep -E ': (warning|error): ' build.log | sort -u > issues.txt || true
+          echo "### Warnings and errors" >> "$GITHUB_STEP_SUMMARY"
+          if [ -s issues.txt ]; then
+            sed 's/^/- /' issues.txt >> "$GITHUB_STEP_SUMMARY"
+            cat issues.txt
+          else
+            echo "None" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Zip the app
+        run: ditto -c -k --keepParent "build/Release/Pixel Picker.app" Pixel-Picker.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pixel-Picker
+          path: Pixel-Picker.zip
+
+      - name: Take screenshots
+        continue-on-error: true
+        run: |
+          cat > find-window.swift <<'EOF'
+          import CoreGraphics
+          let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+          for window in windows
+          where window[kCGWindowOwnerName as String] as? String == "Pixel Picker"
+              && window[kCGWindowLayer as String] as? Int == 0 {
+              print(window[kCGWindowNumber as String] as? Int ?? 0)
+              break
+          }
+          EOF
+          mkdir -p screenshots
+          for style in Light Dark; do
+            open -n "build/Release/Pixel Picker.app" --args -selectPhone "Pixel 10 Pro" -AppleInterfaceStyle "$style"
+            sleep 10
+            window_id=$(swift find-window.swift || true)
+            if [ -n "$window_id" ] && [ "$window_id" != "0" ]; then
+              screencapture -x -o -l "$window_id" "screenshots/Pixel-Picker-$style.png"
+            else
+              echo "Window not found; capturing the whole screen."
+              screencapture -x "screenshots/Pixel-Picker-$style.png"
+            fi
+            pkill -x "Pixel Picker" || true
+            sleep 2
+          done
+          ls -l screenshots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Screenshots
+          if-no-files-found: ignore
+          path: screenshots/

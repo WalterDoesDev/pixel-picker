@@ -1,0 +1,19 @@
+[
+  {"name": "Pixel 8", "generation": 8, "type": "std", "chip": "Tensor G3", "ram": "8GB", "ramGB": 8, "launchPrice": 699, "screen": "6.2\"", "heat": 3, "speed": 2},
+  {"name": "Pixel 8a", "generation": 8, "type": "a", "chip": "Tensor G3", "ram": "8GB", "ramGB": 8, "launchPrice": 499, "screen": "6.1\"", "heat": 3, "speed": 2},
+  {"name": "Pixel 8 Pro", "generation": 8, "type": "pro", "chip": "Tensor G3", "ram": "12GB", "ramGB": 12, "launchPrice": 999, "screen": "6.7\"", "heat": 3, "speed": 2},
+  {"name": "Pixel 9", "generation": 9, "type": "std", "chip": "Tensor G4", "ram": "12GB", "ramGB": 12, "launchPrice": 799, "screen": "6.3\"", "heat": 3, "speed": 3},
+  {"name": "Pixel 9a", "generation": 9, "type": "a", "chip": "Tensor G4", "ram": "8GB", "ramGB": 8, "launchPrice": 499, "screen": "6.3\"", "heat": 3, "speed": 3},
+  {"name": "Pixel 9 Pro", "generation": 9, "type": "pro", "chip": "Tensor G4", "ram": "16GB", "ramGB": 16, "launchPrice": 999, "screen": "6.3\"", "heat": 3, "speed": 3},
+  {"name": "Pixel 9 Pro XL", "generation": 9, "type": "xl", "chip": "Tensor G4", "ram": "16GB", "ramGB": 16, "launchPrice": 1099, "screen": "6.8\"", "heat": 4, "speed": 3},
+  {"name": "Pixel 9 Pro Fold", "generation": 9, "type": "fold", "chip": "Tensor G4", "ram": "16GB", "ramGB": 16, "launchPrice": 1799, "screen": "6.3\" / 8.0\"", "heat": 4, "speed": 3},
+  {"name": "Pixel 10", "generation": 10, "type": "std", "chip": "Tensor G5", "ram": "12GB", "ramGB": 12, "launchPrice": 799, "screen": "6.3\"", "heat": 2, "speed": 3},
+  {"name": "Pixel 10a", "generation": 10, "type": "a", "chip": "Tensor G4", "ram": "8GB", "ramGB": 8, "launchPrice": 499, "screen": "6.3\"", "heat": 3, "speed": 3},
+  {"name": "Pixel 10 Pro", "generation": 10, "type": "pro", "chip": "Tensor G5", "ram": "16GB", "ramGB": 16, "launchPrice": 999, "screen": "6.3\"", "heat": 2, "speed": 3},
+  {"name": "Pixel 10 Pro XL", "generation": 10, "type": "xl", "chip": "Tensor G5", "ram": "16GB", "ramGB": 16, "launchPrice": 1199, "screen": "6.8\"", "heat": 3, "speed": 3},
+  {"name": "Pixel 10 Pro Fold", "generation": 10, "type": "fold", "chip": "Tensor G5", "ram": "16GB", "ramGB": 16, "launchPrice": 1799, "screen": "6.4\" / 8.0\"", "heat": 3, "speed": 3},
+  {"name": "Pixel 11", "generation": 11, "type": "std", "chip": "Tensor G6", "ram": "12GB", "ramGB": 12, "launchPrice": 899, "screen": "6.3\"", "heat": 4, "speed": 4},
+  {"name": "Pixel 11 Pro", "generation": 11, "type": "pro", "chip": "Tensor G6", "ram": "12GB / 16GB", "ramGB": 12, "launchPrice": 1099, "screen": "6.3\"", "heat": 3, "speed": 4},
+  {"name": "Pixel 11 Pro XL", "generation": 11, "type": "xl", "chip": "Tensor G6", "ram": "12GB / 16GB", "ramGB": 12, "launchPrice": 1299, "screen": "6.8\"", "heat": 3, "speed": 4},
+  {"name": "Pixel 11 Pro Fold", "generation": 11, "type": "fold", "chip": "Tensor G6", "ram": "16GB", "ramGB": 16, "launchPrice": 1899, "screen": "6.5\" / 8.0\"", "heat": 3, "speed": 4}
+]
